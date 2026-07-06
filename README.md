@@ -4,6 +4,9 @@
 
 Distributed-style asynchronous price monitoring system built using FastAPI and SQLite, featuring scheduled background workers for continuous product tracking, historical price persistence, and event-driven update processing.
 ---
+WORK IN PROGRESS 
+
+
 Why this exists (vs Amazon’s built-in price tracking)
 
 Amazon provides limited and opaque price history, often restricted to short windows and lacking granularity across sellers or time.

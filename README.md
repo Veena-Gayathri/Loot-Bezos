@@ -1,109 +1,68 @@
- # LootBezos
 
-A production-style Amazon Price Tracker built with modern Python.
 
----
+# LootBezos
 
-## Features
-
-- Async price tracking
-- FastAPI REST API
-- Rich terminal dashboard
-- SQLite + SQLAlchemy
-- HTML email notifications
-- Desktop notifications
-- CSV export
-- Docker support
-- GitHub Actions CI/CD
-- APScheduler
-- Logging
-- Configuration via YAML
-- Unit testing
-
+Distributed-style asynchronous price monitoring system built using FastAPI and SQLite, featuring scheduled background workers for continuous product tracking, historical price persistence, and event-driven update processing.
 ---
 
 ## Tech Stack
 
-- Python 3.12+
-- FastAPI
-- SQLAlchemy
-- Rich
-- APScheduler
-- httpx
-- BeautifulSoup
-- Docker
+* FastAPI
+* Asyncio
+* SQLAlchemy (async)
+* SQLite
+* APScheduler
+* HTTPX
 
 ---
 
-## Architecture
-
-(Insert architecture diagram)
-
----
-
-## Installation
+## Run Locally
 
 ```bash
-git clone <repo>
-cd lootbezos
-
+git clone <repo-url>
+cd LootBezos
 python -m venv .venv
-source .venv/bin/activate   # or .venv\Scripts\activate on Windows
-
+source .venv/bin/activate
 pip install -r requirements.txt
-```
-
----
-
-## Running
-
-```bash
-python -m src.main
-```
-
-or
-
-```bash
 uvicorn src.api.app:app --reload
 ```
 
 ---
 
-## Running Tests
+## API
 
-```bash
-pytest
+### Add product
+
+```http
+POST /products
+```
+
+```json
+{
+  "name": "iPhone 15",
+  "url": "https://amazon.in/...",
+  "target_price": 80000
+}
+```
+
+### Get products
+
+```http
+GET /products
+```
+
+### Update prices
+
+```http
+GET /products/update-prices
 ```
 
 ---
 
-## Code Quality
+## Demo Flow
 
-```bash
-black .
-ruff check .
-mypy src
-```
+1. Add product
+2. View product list
+3. Trigger price update
+4. See updated prices
 
----
-
-## Docker
-
-```bash
-docker compose up --build
-```
-
----
-
-## API Documentation
-
-After starting the API:
-
-- Swagger UI: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
-
----
-
-## License
-
-MIT

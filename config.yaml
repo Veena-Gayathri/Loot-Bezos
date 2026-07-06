@@ -1,0 +1,43 @@
+app:
+  name: LootBezos
+
+tracking:
+  interval_seconds: 300
+  concurrency: 5
+
+http:
+  timeout_seconds: 15
+  retries: 3
+
+database:
+  path: data/lootbezos.db
+
+logging:
+  level: INFO
+  format: json
+  file: logs/lootbezos.log
+  rotation: 10 MB
+  retention: 30 days
+
+email:
+  enabled: false
+  recipient: ${ALERT_EMAIL_RECIPIENT}
+  template_dir: templates/email
+  smtp:
+    host: smtp.example.com
+    port: 587
+    username: ${SMTP_USERNAME}
+    password: ${SMTP_PASSWORD}
+    use_tls: true
+    from_address: alerts@example.com
+
+export:
+  folder: exports
+
+api:
+  host: 0.0.0.0
+  port: 8000
+
+notifications:
+  email_enabled: false
+  desktop_enabled: true

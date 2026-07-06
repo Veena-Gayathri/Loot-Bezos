@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    container_name: lootbezos-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - lootbezos_data:/app/data
+    environment:
+      LOOTBEZOS_DATABASE__PATH: /app/data/lootbezos.db
+
+volumes:
+  lootbezos_data:
